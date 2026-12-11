@@ -1,16 +1,10 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { MoveUpRight } from "lucide-react";
-import { cn } from "@/lib/cn";
-import MagicButton from "@/shared/components/MagicButton";
 import { useHeroAnimation } from "../animations/useHeroAnimation";
 import { ACCENT_FROM, HEADLINE } from "../constant/constant";
 import { useHeroScroll } from "../hooks/useHeroScroll";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import MagicButton from "@/shared/components/MagicButton";
 
 const Hero = () => {
   const root = useHeroAnimation();
@@ -25,12 +19,7 @@ const Hero = () => {
         <div data-depth="-20" className="absolute inset-0">
           <div
             data-hero="grid"
-            className={cn(
-              "absolute inset-0 opacity-[0.07]",
-              "bg-size-[100px_100px]",
-              "bg-[linear-gradient(to_right,#e4e4e7_2px,transparent_2px),linear-gradient(to_bottom,#e4e4e7_2px,transparent_2px)]",
-              "mask-[radial-gradient(ellipse_at_center,black_10%,transparent_70%)]",
-            )}
+            className="absolute inset-0 bg-[linear-gradient(to_right,#e4e4e7_2px,transparent_2px),linear-gradient(to_bottom,#e4e4e7_2px,transparent_2px)] mask-[radial-gradient(ellipse_at_center,black_10%,transparent_70%)] bg-size-[100px_100px] opacity-[0.07]"
           />
         </div>
 

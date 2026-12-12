@@ -1,4 +1,5 @@
 "use client";
+
 import { Fragment, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
@@ -22,15 +23,9 @@ import LocalTime from "./LocalTime";
 import TechPill from "./TechPill";
 import Tile from "./Tile";
 import Chip from "./Chip";
+import PulseDot from "./PulseDot";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-const PulseDot = () => (
-  <span className="relative flex size-2">
-    <span className="absolute inline-flex size-full animate-ping rounded-full bg-violet-400 opacity-60" />
-    <span className="relative inline-flex size-2 rounded-full bg-violet-400" />
-  </span>
-);
 
 export default function Grid() {
   const root = useRef<HTMLElement>(null);

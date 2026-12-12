@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useRef, useState, useSyncExternalStore } from "react";
+import { Fragment, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -10,85 +10,21 @@ import { copyText } from "@/lib/clipboard";
 import { EMAIL } from "@/features/home/data/data";
 import MagicButton from "@/shared/components/MagicButton";
 import { GridGlobe } from "@/shared/components/GridGlobe";
+import { Tech } from "../types/type";
+import {
+  ACCENT_FROM,
+  BURST_COUNT,
+  CODE,
+  HEADING,
+  TECH_COUNT,
+  TECH_ROWS,
+} from "../constant/constant";
+import LocalTime from "./LocalTime";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const HEADING = "Turning Ideas Into Thoughtful Digital Experiences".split(" ");
-const ACCENT_FROM = 3;
-const BURST_COUNT = 12;
-
-type Tech = { name: string; icon?: string; mono?: string };
-
-const TECH_ROWS: Tech[][] = [
-  [
-    { name: "Java", icon: "/java.svg" },
-    { name: "JavaScript", mono: "JS" },
-    { name: "TypeScript", mono: "TS" },
-    { name: "Python", icon: "/python.svg" },
-    { name: "Dart", icon: "/dart.svg" },
-    { name: "HTML5", icon: "/html5.svg" },
-    { name: "React", icon: "/react.svg" },
-    { name: "Next.js", icon: "/nextjs.svg" },
-    { name: "Tailwind CSS", icon: "/tailwind-css.svg" },
-  ],
-  [
-    { name: "Laravel", icon: "/laravel.svg" },
-    { name: "Flask", icon: "/flask.svg" },
-    { name: "Flutter", icon: "/flutter.svg" },
-    { name: "PostgreSQL", icon: "/postgresql.svg" },
-    { name: "Supabase", icon: "/supabase.svg" },
-    { name: "Three.js", mono: "3D" },
-    { name: "Motion", mono: "M" },
-    { name: "GSAP", mono: "GS" },
-  ],
-];
-const TECH_COUNT = TECH_ROWS.flat().length;
-
-const CODE: { text: string; color: string }[][] = [
-  [
-    { text: "const ", color: "text-violet-300" },
-    { text: "fahry", color: "text-sky-300" },
-    { text: " = {", color: "text-white/70" },
-  ],
-  [
-    { text: "  role: ", color: "text-white/50" },
-    { text: '"Full Stack Developer"', color: "text-emerald-300" },
-    { text: ",", color: "text-white/70" },
-  ],
-  [
-    { text: "  loves: ", color: "text-white/50" },
-    { text: '["clean code", "intuitive UI"]', color: "text-emerald-300" },
-    { text: ",", color: "text-white/70" },
-  ],
-  [
-    { text: "  basedIn: ", color: "text-white/50" },
-    { text: '"Indonesia"', color: "text-emerald-300" },
-    { text: ",", color: "text-white/70" },
-  ],
-  [{ text: "};", color: "text-white/70" }],
-];
-
-const timeFormat = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Asia/Jakarta",
-});
-const subscribeClock = (cb: () => void) => {
-  const id = setInterval(cb, 15_000);
-  return () => clearInterval(id);
-};
-
-const LocalTime = () => {
-  const time = useSyncExternalStore(
-    subscribeClock,
-    () => timeFormat.format(new Date()),
-    () => "--:--",
-  );
-  return <>{time} WIB</>;
-};
-
 const TechPill = ({ tech, hidden }: { tech: Tech; hidden?: boolean }) => (
-  <div className="pr-3" aria-hidden={hidden}>
+  <div className="pr-3">
     <span className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm whitespace-nowrap text-white/80 transition-colors duration-300 hover:border-violet-400/50 hover:bg-violet-500/10 hover:text-white">
       {tech.icon ? (
         <Image
@@ -122,10 +58,7 @@ const Tile = ({
     {...rest}
   >
     {children}
-    <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0 z-50 rounded-3xl bg-[radial-gradient(500px_circle_at_var(--mx,50%)_var(--my,50%),rgba(139,92,246,0.14),transparent_45%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-    />
+    <div className="pointer-events-none absolute inset-0 z-50 rounded-3xl bg-[radial-gradient(500px_circle_at_var(--mx,50%)_var(--my,50%),rgba(139,92,246,0.14),transparent_45%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
   </div>
 );
 
@@ -631,7 +564,7 @@ export default function Grid() {
         </Tile>
 
         <Tile className="flex flex-col items-center justify-center gap-3 p-6 text-center md:col-span-2">
-          <div aria-hidden className="absolute inset-0 z-0 overflow-hidden">
+          <div className="absolute inset-0 z-0 overflow-hidden">
             <div
               data-grid="blob"
               className="absolute -top-16 -left-10 size-64 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,.35),transparent_65%)]"
@@ -652,10 +585,7 @@ export default function Grid() {
               <span className="text-white/60">Let&apos;s make it happen.</span>
             </p>
             <div className="relative">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute top-1/2 left-1/2"
-              >
+              <div className="pointer-events-none absolute top-1/2 left-1/2">
                 {Array.from({ length: BURST_COUNT }, (_, i) => (
                   <span
                     key={i}
@@ -694,7 +624,7 @@ export default function Grid() {
             >
               {EMAIL}
             </button>
-            <span className="sr-only" aria-live="polite">
+            <span className="sr-only">
               {copied ? "Email address copied to clipboard" : ""}
             </span>
           </div>

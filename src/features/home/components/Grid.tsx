@@ -19,7 +19,6 @@ import LocalTime from "./LocalTime";
 import TechPill from "./TechPill";
 import Tile from "./Tile";
 import Chip from "./Chip";
-import PulseDot from "./PulseDot";
 import { useGridAnimation } from "../animations/useGridAnimation";
 import { useCopyEmail } from "../hooks/useCopyEmail";
 
@@ -75,7 +74,6 @@ export default function Grid() {
           />
           <div className="from-black-100 via-black-100/40 absolute inset-0 bg-linear-to-t to-transparent" />
           <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 p-5 transition-transform duration-500 group-hover:-translate-y-1 md:p-8">
-            <Chip>Featured Project</Chip>
             <p className="font-heading text-2xl font-bold text-white md:text-4xl">
               Transforming ideas into impactful solutions.
             </p>
@@ -191,10 +189,6 @@ export default function Grid() {
           />
           <div className="from-black-100 via-black-100/40 absolute inset-0 bg-linear-to-t to-transparent" />
           <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 p-5 transition-transform duration-500 group-hover:-translate-y-1 md:p-8">
-            <Chip>
-              <PulseDot />
-              Current Focus
-            </Chip>
             <p className="font-heading text-2xl font-bold text-white md:text-4xl">
               Developing a modern platform for faculty events.
             </p>

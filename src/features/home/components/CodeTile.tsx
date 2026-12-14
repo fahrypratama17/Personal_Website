@@ -5,7 +5,7 @@ const CodeTile = () => {
   return (
     <Tile className="flex flex-col gap-3 p-5 md:col-span-2">
       <div>
-        <p className="font-heading text-lg font-bold text-white md:text-xl">
+        <p className="font-heading text-md font-bold text-white md:text-lg">
           Developer at heart with a passion for technology.
         </p>
 

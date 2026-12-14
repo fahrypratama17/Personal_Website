@@ -24,8 +24,6 @@ const ProjectTile = ({
       <div className="from-black-100 via-black-100/40 absolute inset-0 bg-linear-to-t to-transparent" />
 
       <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-3 p-5 transition-transform duration-500 group-hover:-translate-y-1 md:p-8">
-        <Chip>{label}</Chip>
-
         <p className="font-heading text-2xl font-bold text-white md:text-4xl">
           {title}
         </p>

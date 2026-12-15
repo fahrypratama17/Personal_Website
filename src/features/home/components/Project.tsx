@@ -1,4 +1,5 @@
 "use client";
+
 import { Fragment, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
@@ -6,13 +7,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/features/home/data/data";
-import MagicButton from "@/shared/components/MagicButton";
 import Link from "next/link";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const HEADING = ["Featured", "Projects"];
-const GITHUB_URL = "https://github.com/fahrypratama17";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const techName = (path: string) =>

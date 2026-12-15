@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ProjectsView from '@/features/project/ProjectView';
+import ProjectsView from '@/features/project/container/ProjectView';
 
 export const metadata: Metadata = {
   title: "Projects | Portfolio",

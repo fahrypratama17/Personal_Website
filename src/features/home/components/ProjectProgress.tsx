@@ -27,10 +27,6 @@ const ProjectProgress = ({ total }: ProjectProgressProps) => {
           style={{ transform: "scaleX(0)" }}
         />
       </div>
-
-      <span className="font-heading text-xs tracking-[0.3em] text-white/40 uppercase">
-        Scroll
-      </span>
     </div>
   );
 };

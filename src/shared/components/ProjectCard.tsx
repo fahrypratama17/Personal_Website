@@ -11,7 +11,6 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
   const { title, desc, img, iconLists, link } = project;
 
   const isRepo = link.includes("github.com");
-  const number = String(index + 1).padStart(2, "0");
 
   const techName = (path: string) =>
     path.replace(/^\/|\.svg$/g, "").replace(/-/g, " ");

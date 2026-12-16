@@ -1,11 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useProjectsAnimation } from "../hooks/useProject";
-
-interface ProjectsAnimationProviderProps {
-  children: ReactNode;
-}
+import { ProjectsAnimationProviderProps } from "../types/type";
 
 const ProjectsAnimationProvider = ({
   children,
@@ -15,7 +11,7 @@ const ProjectsAnimationProvider = ({
   return (
     <main
       ref={root}
-      className="bg-black-100 relative min-h-screen overflow-hidden px-6 pt-28 pb-20 md:px-[7.5vw] md:pt-36"
+      className="bg-black-100 relative min-h-screen overflow-hidden px-6 pt-18 pb-10 md:px-[7.5vw] md:pt-16"
     >
       {children}
     </main>

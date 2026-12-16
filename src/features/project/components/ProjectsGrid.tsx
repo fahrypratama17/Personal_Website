@@ -1,11 +1,5 @@
-import type { projects } from "@/features/home/data/data";
 import ProjectCard from "@/shared/components/ProjectCard";
-
-type ProjectItem = (typeof projects)[number];
-
-interface ProjectsGridProps {
-  projects: readonly ProjectItem[];
-}
+import { ProjectsGridProps } from "../types/type";
 
 const ProjectsGrid = ({ projects }: ProjectsGridProps) => {
   return (

@@ -193,6 +193,18 @@ export const workExperience = [
     desc: "Collaborated on developing various projects within BCC while also serving as a Talent Development member, supporting skill growth and learning initiatives for fellow members.",
     thumbnail: "/bcc.svg",
   },
+  {
+    id: 4,
+    title: "PKKMB & SA - PIT Staff",
+    desc: "Contributed as a frontend developer to the official website of PKKMB & SA, a faculty-level orientation program for incoming Computer Science students at Universitas Brawijaya.",
+    thumbnail: "/logo-pk2.svg",
+  },
+  {
+    id: 5,
+    title: "Hology - Technology Staff",
+    desc: "Contributed as a frontend developer for Hology, a national-level technology competition organized by BEM FILKOM Universitas Brawijaya.",
+    thumbnail: "/logo-hology.svg",
+  },
 ];
 
 export const socialMedia = [
